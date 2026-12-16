@@ -94,4 +94,22 @@ class MultiPlayerGameTest {
 		assertEquals(0, partie.scorePour("Alice"));
 		assertEquals(0, partie.scorePour("Bob"));
 	}
+	@Test
+	void nomJoueurNullDoitLeverException() {
+		assertThrows(IllegalArgumentException.class, () -> {
+			partie.demarreNouvellePartie(new String[]{ null });
+		});
+	}
+
+	@Test
+	void lancerApresFinDePartieRetournePartieTerminee() {
+		String[] players = { "Alice" };
+		partie.demarreNouvellePartie(players);
+
+		for (int i = 0; i < 20; i++) {
+			partie.enregistreLancer(0);
+		}
+
+		assertEquals("Partie terminée", partie.enregistreLancer(0));
+	}
 }
